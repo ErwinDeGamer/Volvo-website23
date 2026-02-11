@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Volvo Classics Blogs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Volvo Classics</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="blog.html">Blogs</a>
+<a href="admin.html">Admin</a>
+</nav>
+</header>
+
+<section class="content">
+<h2>Blogs</h2>
+<div id="blogsContainer"></div>
+</section>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const container = document.getElementById("blogsContainer");
+const querySnapshot = await getDocs(collection(db, "blogs"));
+
+querySnapshot.forEach((doc) => {
+    const blog = doc.data();
+    container.innerHTML += `
+        <div class="blog-card">
+            <h3>${blog.title}</h3>
+            <p>${blog.content}</p>
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>

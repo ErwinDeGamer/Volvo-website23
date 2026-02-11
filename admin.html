@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel - Volvo Classics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Admin Dashboard</h1>
+</header>
+
+<section class="content">
+
+<input type="password" id="password" placeholder="Admin wachtwoord">
+<button onclick="login()">Login</button>
+
+<div id="adminPanel" style="display:none;">
+<h2>Nieuwe Blog Toevoegen</h2>
+<input type="text" id="title" placeholder="Titel">
+<textarea id="content" placeholder="Blog inhoud"></textarea>
+<button id="saveBtn">Opslaan</button>
+</div>
+
+</section>
+
+<script type="module">
+import { db } from "./firebase.js";
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const ADMIN_PASSWORD = "volvo240";
+
+window.login = function() {
+    if(document.getElementById("password").value === ADMIN_PASSWORD){
+        document.getElementById("adminPanel").style.display = "block";
+    } else {
+        alert("Onjuist wachtwoord");
+    }
+}
+
+document.getElementById("saveBtn").addEventListener("click", async () => {
+    const title = document.getElementById("title").value;
+    const content = document.getElementById("content").value;
+
+    if(title && content){
+        await addDoc(collection(db, "blogs"), {
+            title: title,
+            content: content,
+            created: serverTimestamp()
+        });
+        alert("Blog opgeslagen!");
+        document.getElementById("title").value = "";
+        document.getElementById("content").value = "";
+    } else {
+        alert("Vul titel en inhoud in");
+    }
+});
+</script>
+
+</body>
+</html>
